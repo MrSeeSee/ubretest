@@ -1,0 +1,1266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UBRE - United Brands Real Estate | Real Estate, Re-Engineered</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #1a1a1a;
+            --accent: #FF6B35;
+            --accent-hover: #FF5722;
+            --accent-pink: #E91E63;
+            --accent-magenta: #E1306C;
+            --text-dark: #222;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --border-light: #e5e5e5;
+            --gradient-start: #FF6B35;
+            --gradient-mid: #FF4569;
+            --gradient-end: #E91E63;
+            --success-green: #10b981;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Page Sections */
+        .page-section {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 1px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .logo img {
+            height: 45px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent);
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white !important;
+            padding: 0.7rem 1.8rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--text-dark);
+            transition: all 0.3s ease;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            background: linear-gradient(180deg, #ffffff 0%, #f8f9fa 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -50%;
+            width: 200%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M 100 0 L 0 0 0 100" fill="none" stroke="rgba(255,107,53,0.03)" stroke-width="1"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grid)"/></svg>');
+            animation: float 20s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(50px); }
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-content p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .primary-button {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            cursor: pointer;
+            border: none;
+        }
+
+        .primary-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 107, 53, 0.4);
+        }
+
+        .secondary-button {
+            background: white;
+            color: var(--accent);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: 2px solid var(--accent);
+            transition: all 0.3s ease;
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .secondary-button:hover {
+            background: var(--accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* Features Section */
+        .features {
+            padding: 5rem 2rem;
+            background: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-header p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid var(--border-light);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s ease;
+        }
+
+        .feature-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(233,30,99,0.1));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Pricing Cards */
+        .pricing-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .pricing-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            border: 2px solid var(--border-light);
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .pricing-card.featured {
+            border: 2px solid var(--gradient-start);
+            transform: scale(1.05);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .plan-name {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+            color: var(--primary);
+        }
+
+        .plan-description {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .price-period {
+            color: var(--text-light);
+            font-size: 1.1rem;
+        }
+
+        .features-list {
+            list-style: none;
+            margin: 2rem 0;
+        }
+
+        .features-list li {
+            padding: 0.8rem 0;
+            padding-left: 2rem;
+            position: relative;
+            color: var(--text-dark);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .features-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--success-green);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .comparison-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .check-mark {
+            color: var(--success-green);
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .cross-mark {
+            color: #ef4444;
+            font-size: 1.5rem;
+        }
+
+        /* Tech Stack Grid */
+        .tech-stack-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stack-card {
+            background: white;
+            border: 1px solid var(--border-light);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stack-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+        }
+
+        .stack-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        /* FAQ Section */
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--border-light);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            background: white;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+
+        .faq-arrow {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            color: var(--text-light);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 1.5rem 1.5rem;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-arrow {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 3rem 2rem 1rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section a {
+            color: rgba(255,255,255,0.7);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+            text-align: center;
+            color: rgba(255,255,255,0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 2rem;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .hero-container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-container {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo" onclick="navigateTo('home')">
+                <!-- Direct Imgur image -->
+                <img src="https://i.imgur.com/ua1hD88.jpeg" 
+                     alt="UBRE Logo" 
+                     style="height: 50px; width: auto; display: block;"
+                     onload="console.log('Logo loaded successfully')"
+                     onerror="console.log('Logo failed to load'); this.style.border='1px solid red';" />
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a onclick="navigateTo('home')" class="nav-link" data-page="home">Home</a></li>
+                <li><a onclick="navigateTo('features')" class="nav-link" data-page="features">Features</a></li>
+                <li><a onclick="navigateTo('pricing')" class="nav-link" data-page="pricing">Pricing</a></li>
+                <li><a onclick="navigateTo('technology')" class="nav-link" data-page="technology">Technology</a></li>
+                <li><a onclick="navigateTo('about')" class="nav-link" data-page="about">About</a></li>
+                <li><a onclick="showContactForm()" class="cta-button">Get Started</a></li>
+            </ul>
+            <div class="mobile-menu-toggle" onclick="toggleMobileMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Page -->
+    <div id="home" class="page-section active">
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Real Estate, Re-Engineered</h1>
+                    <p>Be your own brand. Keep your commission. Powered by sleek tech that handles the heavy lifting—so you can focus on selling, not admin.</p>
+                    <div class="hero-buttons">
+                        <button class="primary-button" onclick="showContactForm()">Start Your Journey</button>
+                        <button class="secondary-button" onclick="navigateTo('features')">Explore Features</button>
+                    </div>
+                </div>
+                <div class="hero-visual" style="text-align: center;">
+                    <div style="background: white; padding: 2rem; border-radius: 20px; box-shadow: 0 30px 60px rgba(0,0,0,0.15);">
+                        <h3 style="margin-bottom: 2rem; color: var(--text-dark);">Why Choose UBRE?</h3>
+                        <div style="display: grid; gap: 1rem;">
+                            <div style="background: var(--bg-light); padding: 1rem; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">100%</div>
+                                <div style="color: var(--text-light);">Commission Retained</div>
+                            </div>
+                            <div style="background: var(--bg-light); padding: 1rem; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$19,800</div>
+                                <div style="color: var(--text-light);">Annual Savings</div>
+                            </div>
+                            <div style="background: var(--bg-light); padding: 1rem; border-radius: 10px;">
+                                <div style="font-size: 2rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">15hrs</div>
+                                <div style="color: var(--text-light);">Saved Weekly</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="section-header">
+                <h2>Everything You Need, Nothing You Don't</h2>
+                <p>UBRE isn't just another real estate agency—it's a next-gen tech platform built for agents who want more.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h3>Run Lean, Run Smart</h3>
+                    <p>Manage listings, contracts, vendors, and trust accounts in one connected hub.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Impress Clients Instantly</h3>
+                    <p>Seamless digital onboarding, VOI, and document signing powered by enterprise-grade security.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Stay Compliant Effortlessly</h3>
+                    <p>Automated trust accounting and reconciliation that removes risk and saves hours.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Win More Business</h3>
+                    <p>Stand out with modern branding and transparent processes.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Keep More Commission</h3>
+                    <p>Because UBRE isn't your boss—it's your launchpad.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Scale Without Limits</h3>
+                    <p>Grow your business without growing your overhead.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Features Page -->
+    <div id="features" class="page-section">
+        <section class="hero" style="min-height: auto; padding: 8rem 2rem 4rem;">
+            <div class="section-header">
+                <h1 style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Complete Platform Features</h1>
+                <p style="font-size: 1.3rem; color: var(--text-light); margin-top: 1rem;">Everything you need to succeed in modern real estate</p>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="features-grid" style="max-width: 1200px; margin: 0 auto;">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Smart CRM & Pipeline</h3>
+                    <p>AI-powered insights, automated follow-ups, deal tracking, and mobile optimization for on-the-go access.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Digital Marketing Suite</h3>
+                    <p>Custom property websites, social media automation, email campaigns, and virtual tour hosting.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">✅</div>
+                    <h3>Trust Accounting</h3>
+                    <p>Real-time reconciliation, automated compliance checks, instant audit reports, and bank integration.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Digital Contracts</h3>
+                    <p>Pre-filled templates, DocuSign integration, automatic VOI verification, and progress tracking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📈</div>
+                    <h3>Performance Analytics</h3>
+                    <p>Real-time dashboards, commission tracking, market analysis, and competitor benchmarking.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Vendor Management</h3>
+                    <p>Automated reports, real-time inquiries, digital authority forms, and vendor app access.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>AI Lead Generation</h3>
+                    <p>Predictive scoring, automated nurturing, behavioral tracking, and smart recommendations.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Agent App</h3>
+                    <p>Full CRM access, property inspections, digital open homes, and push notifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Document Vault</h3>
+                    <p>Encrypted storage, role-based access, automatic backups, and compliance trails.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 5rem 2rem; background: var(--bg-light);">
+            <div class="comparison-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Traditional Agency</th>
+                            <th>UBRE</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Commission Split</strong></td>
+                            <td><span class="cross-mark">✗</span> Keep only 50-70%</td>
+                            <td><span class="check-mark">✓</span> Keep 100%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Technology</strong></td>
+                            <td><span class="cross-mark">✗</span> Multiple disconnected tools</td>
+                            <td><span class="check-mark">✓</span> All-in-one platform</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Brand Control</strong></td>
+                            <td><span class="cross-mark">✗</span> Agency brand only</td>
+                            <td><span class="check-mark">✓</span> Build your own brand</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monthly Costs</strong></td>
+                            <td><span class="cross-mark">✗</span> $2,145/month</td>
+                            <td><span class="check-mark">✓</span> From $395/month</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Trust Accounting</strong></td>
+                            <td><span class="cross-mark">✗</span> Manual reconciliation</td>
+                            <td><span class="check-mark">✓</span> Fully automated</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Marketing Tools</strong></td>
+                            <td><span class="cross-mark">✗</span> Additional cost</td>
+                            <td><span class="check-mark">✓</span> Included free</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Flexibility</strong></td>
+                            <td><span class="cross-mark">✗</span> Office-based</td>
+                            <td><span class="check-mark">✓</span> Work anywhere</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pricing Page -->
+    <div id="pricing" class="page-section">
+        <section class="hero" style="min-height: auto; padding: 8rem 2rem 4rem;">
+            <div class="section-header">
+                <h1 style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Simple, Transparent Pricing</h1>
+                <p style="font-size: 1.3rem; color: var(--text-light); margin-top: 1rem;">Choose the perfect plan for your real estate business</p>
+            </div>
+        </section>
+
+        <div class="pricing-container">
+            <div class="pricing-card">
+                <h3 class="plan-name">Freedom Plan</h3>
+                <p class="plan-description">For solo agents building their own brand</p>
+                <div class="plan-price">
+                    <div class="price-amount">$395</div>
+                    <div class="price-period">/month</div>
+                    <span style="display: block; color: var(--text-light); font-size: 0.95rem; margin-top: 0.5rem;">+ $995 one-time setup</span>
+                    <span style="display: block; color: var(--accent); font-size: 0.95rem; margin-top: 0.3rem; font-weight: 500;">$799/campaign fee</span>
+                </div>
+                <ul class="features-list">
+                    <li>Full UBRE platform access</li>
+                    <li>REA & Domain listings included</li>
+                    <li>CoreLogic RP Data access</li>
+                    <li>Digital trust accounting</li>
+                    <li>Professional indemnity insurance</li>
+                    <li>Personal agent website</li>
+                    <li>CRM & pipeline management</li>
+                    <li>Email & phone support</li>
+                </ul>
+                <button class="primary-button" style="width: 100%;" onclick="selectPlan('Freedom')">Get Started</button>
+            </div>
+
+            <div class="pricing-card featured">
+                <div class="popular-badge">Most Popular</div>
+                <h3 class="plan-name">Partner Plan</h3>
+                <p class="plan-description">For experienced agents ready to scale</p>
+                <div class="plan-price">
+                    <div class="price-amount">$495</div>
+                    <div class="price-period">/month</div>
+                    <span style="display: block; color: var(--text-light); font-size: 0.95rem; margin-top: 0.5rem;">+ $1,495 one-time setup</span>
+                    <span style="display: block; color: var(--accent); font-size: 0.95rem; margin-top: 0.3rem; font-weight: 500;">$599/campaign fee</span>
+                </div>
+                <ul class="features-list">
+                    <li>Everything in Freedom Plan</li>
+                    <li>Priority listing placements</li>
+                    <li>Advanced analytics dashboard</li>
+                    <li>AI-powered lead generation</li>
+                    <li>Automated marketing campaigns</li>
+                    <li>Virtual assistant support</li>
+                    <li>Custom branding options</li>
+                    <li>Priority 24/7 support</li>
+                </ul>
+                <button class="primary-button" style="width: 100%;" onclick="selectPlan('Partner')">Get Started</button>
+            </div>
+
+            <div class="pricing-card">
+                <h3 class="plan-name">Pro Plan</h3>
+                <p class="plan-description">For offices or mini teams</p>
+                <div class="plan-price">
+                    <div class="price-amount">$995</div>
+                    <div class="price-period">/month</div>
+                    <span style="display: block; color: var(--text-light); font-size: 0.95rem; margin-top: 0.5rem;">+ $1,995 one-time setup</span>
+                    <span style="display: block; color: var(--accent); font-size: 0.95rem; margin-top: 0.3rem; font-weight: 500;">$299/campaign fee</span>
+                </div>
+                <ul class="features-list">
+                    <li>Everything in Partner Plan</li>
+                    <li>Up to 5 agent accounts</li>
+                    <li>Team collaboration tools</li>
+                    <li>Bulk campaign discounts</li>
+                    <li>Office management dashboard</li>
+                    <li>Custom API integrations</li>
+                    <li>Dedicated account manager</li>
+                    <li>Quarterly business reviews</li>
+                </ul>
+                <button class="primary-button" style="width: 100%;" onclick="selectPlan('Pro')">Contact Sales</button>
+            </div>
+        </div>
+
+        <section style="padding: 5rem 2rem; background: white;">
+            <div class="section-header">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about UBRE pricing</p>
+            </div>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What's included in the setup fee?
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        The setup fee covers your complete onboarding including account configuration, brand setup, website creation, training sessions, and migration of your existing data.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        What is a campaign fee?
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        The campaign fee is charged per property listing campaign and covers premium placement on REA and Domain, professional photography coordination, marketing materials, and campaign analytics.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Do I keep 100% of my commission?
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        Yes! Unlike traditional agencies that take 30-50% of your commission, UBRE operates on a transparent subscription model. You keep 100% of your commission on every sale.
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleFAQ(this)">
+                        Is there a contract or lock-in period?
+                        <span class="faq-arrow">▼</span>
+                    </div>
+                    <div class="faq-answer">
+                        No lock-in contracts! UBRE operates on a month-to-month basis. You're free to cancel anytime with 30 days notice.
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Technology Page -->
+    <div id="technology" class="page-section">
+        <section class="hero" style="min-height: auto; padding: 8rem 2rem 4rem;">
+            <div class="section-header">
+                <h1 style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Powered by Tomorrow's Technology</h1>
+                <p style="font-size: 1.3rem; color: var(--text-light); margin-top: 1rem;">Built on enterprise-grade infrastructure with cutting-edge AI and cloud scalability</p>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="tech-stack-grid">
+                <div class="stack-card">
+                    <div class="feature-icon">☁️</div>
+                    <h3>Cloud Infrastructure</h3>
+                    <p>Deployed on AWS with multi-region redundancy and auto-scaling capabilities. Includes CloudFront CDN, S3 storage, and ElastiCache Redis.</p>
+                </div>
+                
+                <div class="stack-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>AI & Machine Learning</h3>
+                    <p>GPT-4 integration, TensorFlow ML models, computer vision for documents, and predictive analytics for lead scoring.</p>
+                </div>
+                
+                <div class="stack-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Performance Stack</h3>
+                    <p>React 18, Next.js, GraphQL API, WebSocket real-time updates, and edge computing for lightning-fast performance.</p>
+                </div>
+                
+                <div class="stack-card">
+                    <div class="feature-icon">🔗</div>
+                    <h3>Blockchain Security</h3>
+                    <p>Immutable trust accounting with blockchain verification, smart contracts, and zero-knowledge proofs for maximum security.</p>
+                </div>
+                
+                <div class="stack-card">
+                    <div class="feature-icon">📱</div>
+                    <h3>Mobile Technology</h3>
+                    <p>React Native apps with biometric authentication, offline sync, push notifications, and AR property tours.</p>
+                </div>
+                
+                <div class="stack-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Integration Hub</h3>
+                    <p>RESTful & GraphQL APIs, webhook events, OAuth 2.0, and custom SDKs for seamless connectivity.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 5rem 2rem; background: var(--bg-light);">
+            <div class="section-header">
+                <h2>Performance That Scales</h2>
+                <p>Built to handle millions of transactions without breaking a sweat</p>
+            </div>
+            <div style="max-width: 1000px; margin: 3rem auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                <div style="text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">99.99%</div>
+                    <p style="color: var(--text-light);">Uptime SLA</p>
+                </div>
+                <div style="text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">&lt;100ms</div>
+                    <p style="color: var(--text-light);">API Response</p>
+                </div>
+                <div style="text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">256-bit</div>
+                    <p style="color: var(--text-light);">Encryption</p>
+                </div>
+                <div style="text-align: center; background: white; padding: 2rem; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                    <div style="font-size: 3rem; font-weight: bold; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">24/7</div>
+                    <p style="color: var(--text-light);">Monitoring</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- About Page -->
+    <div id="about" class="page-section">
+        <section class="hero" style="min-height: auto; padding: 8rem 2rem 4rem;">
+            <div class="section-header">
+                <h1 style="font-size: 3.5rem; font-weight: 900; background: linear-gradient(135deg, #FF6B35 0%, #E91E63 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">About UBRE</h1>
+                <p style="font-size: 1.3rem; color: var(--text-light); margin-top: 1rem;">Transforming Australian real estate through technology and innovation</p>
+            </div>
+        </section>
+
+        <section class="features">
+            <div style="max-width: 800px; margin: 0 auto; padding: 0 2rem;">
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-dark);">Our Mission</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 2rem;">
+                    UBRE (United Brands Real Estate) is revolutionizing the Australian real estate industry by empowering agents with cutting-edge technology, complete brand autonomy, and 100% commission retention. We believe agents should focus on what they do best – selling properties and building relationships – while our platform handles everything else.
+                </p>
+
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-dark);">Why UBRE Exists</h2>
+                <p style="font-size: 1.1rem; line-height: 1.8; color: var(--text-light); margin-bottom: 2rem;">
+                    Traditional real estate agencies take up to 50% of your hard-earned commission while providing outdated tools and limiting your growth potential. We saw an opportunity to change this broken model. UBRE gives agents the freedom to build their own brand, the technology to compete at the highest level, and the financial model that rewards their success.
+                </p>
+
+                <h2 style="font-size: 2rem; margin-bottom: 1.5rem; color: var(--text-dark);">Our Values</h2>
+                <div style="display: grid; gap: 2rem; margin-top: 2rem;">
+                    <div style="background: white; padding: 1.5rem; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                        <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Agent First</h3>
+                        <p style="color: var(--text-light);">Every decision we make starts with one question: "How does this help our agents succeed?"</p>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                        <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Innovation Always</h3>
+                        <p style="color: var(--text-light);">We constantly push the boundaries of what's possible in real estate technology.</p>
+                    </div>
+                    <div style="background: white; padding: 1.5rem; border-left: 4px solid var(--accent); box-shadow: 0 5px 15px rgba(0,0,0,0.08);">
+                        <h3 style="color: var(--accent); margin-bottom: 0.5rem;">Transparent Partnership</h3>
+                        <p style="color: var(--text-light);">No hidden fees, no surprises. Just honest, straightforward business relationships.</p>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 4rem; padding: 3rem; background: linear-gradient(135deg, rgba(255,107,53,0.05), rgba(233,30,99,0.05)); border-radius: 20px;">
+                    <h2 style="font-size: 2rem; margin-bottom: 1rem; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Ready to Join the Revolution?</h2>
+                    <p style="color: var(--text-light); margin-bottom: 2rem;">Discover why hundreds of Australian agents are making the switch to UBRE.</p>
+                    <button class="primary-button" onclick="showContactForm()">Get Started Today</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <img src="https://i.imgur.com/ua1hD88.jpeg" 
+                     alt="UBRE Logo" 
+                     style="height: 50px; width: auto; margin-bottom: 1rem; filter: brightness(0) invert(1);" />
+                <p style="color: rgba(255,255,255,0.5);">Real Estate, Re-Engineered</p>
+            </div>
+            <div class="footer-section">
+                <h3>Platform</h3>
+                <ul>
+                    <li><a onclick="navigateTo('features')">Features</a></li>
+                    <li><a onclick="navigateTo('pricing')">Pricing</a></li>
+                    <li><a onclick="navigateTo('technology')">Technology</a></li>
+                    <li><a href="#">API Docs</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Company</h3>
+                <ul>
+                    <li><a onclick="navigateTo('about')">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a onclick="showContactForm()">Contact</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Support</h3>
+                <ul>
+                    <li><a href="#">Help Center</a></li>
+                    <li><a href="#">Training</a></li>
+                    <li><a href="#">Community</a></li>
+                    <li><a href="#">Status</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 UBRE. All rights reserved. | Privacy Policy | Terms of Service</p>
+        </div>
+    </footer>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div style="background: white; padding: 2.5rem; border-radius: 20px; max-width: 500px; width: 90%; margin: 2rem; position: relative;">
+            <button onclick="closeContactForm()" style="position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer;">✕</button>
+            <h2 style="margin-bottom: 1.5rem; background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Get Started with UBRE</h2>
+            <form onsubmit="handleContactSubmit(event)">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Full Name</label>
+                    <input type="text" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-light); border-radius: 10px;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Email</label>
+                    <input type="email" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-light); border-radius: 10px;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Phone</label>
+                    <input type="tel" required style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-light); border-radius: 10px;">
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Interested In</label>
+                    <select style="width: 100%; padding: 0.8rem; border: 1px solid var(--border-light); border-radius: 10px;">
+                        <option>Freedom Plan - $395/month</option>
+                        <option>Partner Plan - $495/month</option>
+                        <option>Pro Plan - $995/month</option>
+                        <option>Just Exploring</option>
+                    </select>
+                </div>
+                <button type="submit" class="primary-button" style="width: 100%;">Submit</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function navigateTo(page) {
+            // Hide all pages
+            document.querySelectorAll('.page-section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(page).classList.add('active');
+            
+            // Update nav active state
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.dataset.page === page) {
+                    link.classList.add('active');
+                }
+            });
+            
+            // Close mobile menu if open
+            document.getElementById('navLinks').classList.remove('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const faqItem = element.parentElement;
+            faqItem.classList.toggle('active');
+        }
+
+        // Contact Form
+        function showContactForm() {
+            const modal = document.getElementById('contactModal');
+            modal.style.display = 'flex';
+        }
+
+        function closeContactForm() {
+            document.getElementById('contactModal').style.display = 'none';
+        }
+
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            alert('Thank you for your interest in UBRE! Our team will contact you within 24 hours to discuss how we can help transform your real estate business.');
+            closeContactForm();
+        }
+
+        function selectPlan(plan) {
+            showContactForm();
+        }
+
+        // Smooth scroll behavior
+        document.addEventListener('DOMContentLoaded', () => {
+            // Add scroll effect to navigation
+            window.addEventListener('scroll', () => {
+                const nav = document.querySelector('nav');
+                if (window.scrollY > 50) {
+                    nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.1)';
+                } else {
+                    nav.style.boxShadow = '0 1px 10px rgba(0,0,0,0.05)';
+                }
+            });
+
+            // Set initial active nav
+            document.querySelector('[data-page="home"]').classList.add('active');
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('contactModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeContactForm();
+            }
+        });
+    </script>
+</body>
+</html>
